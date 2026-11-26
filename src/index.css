@@ -1,5 +1,47 @@
-@import "tailwindcss";@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bebas Neue", "Inter", sans-serif;
+
+  /* surfaces */
+  --color-ink: #0f141a;
+  --color-panel: #161d26;
+  --color-line: #2c3542;
+  --color-squid: #232f3e;
+
+  /* text greys */
+  --color-muted: #8c8c94;
+  --color-subtle: #c6c6cd;
+
+  /* actions */
+  --color-accent: #006ce0;
+  --color-accent-dark: #004a9e;
+  --color-accent-soft: #42b4ff;
+
+  /* AWS orange highlight */
+  --color-aws: #ff9900;
+}
 
 html {
   scroll-behavior: smooth;
+  background-color: #0f141a;
+}
+
+body {
+  min-height: 100vh;
+  color: #e5e7eb;
+  background:
+    radial-gradient(ellipse 80% 50% at 75% 0%, rgba(35, 47, 62, 0.9), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(0, 108, 224, 0.08), transparent 60%),
+    linear-gradient(180deg, #121820 0%, #0f141a 100%);
+  background-attachment: fixed;
+}
+
+.text-silver {
+  background: linear-gradient(180deg, #ffffff 20%, #8c8c94 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
