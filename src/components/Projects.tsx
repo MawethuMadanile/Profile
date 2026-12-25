@@ -5,52 +5,78 @@ export default function Projects() {
     <section id="projects" className="py-24">
       <div className="mx-auto max-w-5xl px-6">
         <h2 className="mb-10 flex items-center gap-4 text-2xl font-bold text-white">
-          <span className="text-emerald-400">02.</span> Projects
-          <span className="h-px flex-1 bg-white/10" />
+          <span className="text-aws">02.</span> Projects
+          <span className="h-px flex-1 bg-line" />
         </h2>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {projects.map((project) => (
             <article
               key={project.title}
-              className="flex flex-col rounded-lg border border-white/10 bg-slate-900 p-6 transition hover:-translate-y-1 hover:border-emerald-400/50"
+              tabIndex={0}
+              className="group relative overflow-hidden rounded-xl border border-line bg-panel outline-none transition focus-visible:ring-2 focus-visible:ring-accent-soft md:hover:border-accent/60"
             >
-              <h3 className="text-xl font-bold text-white">{project.title}</h3>
+              {project.image && (
+                <img
+                  src={project.image}
+                  alt={`${project.title} cover`}
+                  loading="lazy"
+                  className="aspect-video w-full object-cover"
+                />
+              )}
 
-              <p className="mt-3 flex-1 text-slate-400">
-                {project.description}
-              </p>
+              {project.image && (
+                <span className="pointer-events-none absolute bottom-3 right-4 hidden rounded-full bg-ink/70 px-3 py-1 text-[11px] uppercase tracking-widest text-subtle transition-opacity md:block md:group-hover:opacity-0 md:group-focus-within:opacity-0">
+                  Hover for details
+                </span>
+              )}
 
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {project.tech.map((t) => (
-                  <li
-                    key={t}
-                    className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs text-emerald-400"
-                  >
-                    {t}
-                  </li>
-                ))}
-              </ul>
+              <div
+                className={`flex flex-col gap-3 p-5 ${
+                  project.image
+                    ? 'md:absolute md:inset-0 md:justify-center md:overflow-y-auto md:bg-ink/90 md:opacity-0 md:backdrop-blur-sm md:transition-opacity md:duration-300 md:group-hover:opacity-100 md:group-focus-within:opacity-100'
+                    : ''
+                }`}
+              >
+                <h3 className="text-lg font-bold text-white">
+                  {project.title}
+                </h3>
 
-              <div className="mt-6 flex gap-4 text-sm">
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-slate-300 transition hover:text-emerald-400"
-                >
-                  Code
-                </a>
-                {project.liveUrl && (
+                <p className="text-[13px] leading-snug text-subtle">
+                  {project.description}
+                </p>
+
+                <ul className="flex flex-wrap gap-1.5">
+                  {project.tech.map((t) => (
+                    <li
+                      key={t}
+                      className="rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] text-accent-soft"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex gap-5 text-sm">
                   <a
-                    href={project.liveUrl}
+                    href={project.repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-slate-300 transition hover:text-emerald-400"
+                    className="font-medium text-white transition hover:text-aws"
                   >
-                    Live
+                    Code ↗
                   </a>
-                )}
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-white transition hover:text-aws"
+                    >
+                      Live ↗
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           ))}
