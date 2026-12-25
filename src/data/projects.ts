@@ -4,11 +4,12 @@ export type Project = {
   tech: string[]
   repoUrl: string
   liveUrl?: string
+  image?: string
 }
 
 export const projects: Project[] = [
   {
-    title: 'Nova: Local AI Voice Assistant',
+    title: 'ODIN: Offline AI Voice Assistant',
     description:
       'A fully offline voice assistant with no cloud dependencies. Speech flows from the microphone through voice activity detection, transcription, a local language model and speech synthesis. Built to run on a low-spec laptop with no dedicated GPU.',
     tech: [
@@ -19,6 +20,7 @@ export const projects: Project[] = [
       'Kokoro TTS',
     ],
     repoUrl: 'https://github.com/MawethuMadanile/Local-AI-Voice-Assistant',
+    image: '/projects/odin.jpg',
   },
   {
     title: 'CloudTask',
@@ -34,5 +36,6 @@ export const projects: Project[] = [
       'GitHub Actions',
     ],
     repoUrl: 'https://github.com/MawethuMadanile/CloudTask',
+    image: '/projects/cloudtask.jpg',
   },
 ]
