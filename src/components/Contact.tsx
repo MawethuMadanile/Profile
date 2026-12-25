@@ -43,12 +43,11 @@ export default function Contact() {
               GitHub ↗
             </a>
             <a
-              href="https://gitlab.com/mamadjhb025"
-              target="_blank"
-              rel="noreferrer"
+              href="/Mawethu-Madanile-CV.pdf"
+              download="Mawethu-Madanile-CV.pdf"
               className="text-subtle transition hover:text-aws"
             >
-              GitLab ↗
+              CV ↓
             </a>
           </div>
         </div>
