@@ -37,6 +37,8 @@ export const certifications: Certification[] = [
     issuer: 'AWS',
     kind: 'certificate',
     date: 'Graduated 15 December 2026',
+    description: 'Graduate',
+    image: '/certs/aws-restart-graduate.png',
   },
   {
     title: 'Emerging Talent Community',

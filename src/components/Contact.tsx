@@ -1,4 +1,20 @@
+import { useState } from 'react'
+
+const email = 'mawe2mad@gmail.com'
+
 export default function Contact() {
+  const [copied, setCopied] = useState(false)
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      window.prompt('Copy my email address:', email)
+    }
+  }
+
   return (
     <section id="contact" className="py-24">
       <div className="mx-auto max-w-5xl px-6">
@@ -18,12 +34,21 @@ export default function Contact() {
             open.
           </p>
 
-          <a
-            href="mailto:mawe2mad@gmail.com"
-            className="mt-8 inline-block rounded-md bg-accent px-7 py-3 text-sm font-medium text-white transition hover:bg-aws hover:text-ink"
-          >
-            Say hello
-          </a>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href={`mailto:${email}?subject=Hello%20Mawethu`}
+              className="rounded-md bg-accent px-7 py-3 text-sm font-medium text-white transition hover:bg-aws hover:text-ink"
+            >
+              Say hello
+            </a>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="rounded-md border border-line px-5 py-3 text-sm text-subtle transition hover:border-aws hover:text-aws"
+            >
+              {copied ? 'Copied ✓' : `Copy ${email}`}
+            </button>
+          </div>
 
           <div className="mt-10 flex justify-center gap-8 text-sm">
             <a
